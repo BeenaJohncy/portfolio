@@ -53,3 +53,13 @@ html {
     scroll-behavior: auto;
   }
 }
+
+.project-body {
+  font-size: 14px; /* mobile */
+}
+
+@media (min-width: 768px) {
+  .project-body {
+    font-size: clamp(13px, 2.2vh, 21px);
+  }
+}

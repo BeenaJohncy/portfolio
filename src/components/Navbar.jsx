@@ -12,21 +12,18 @@ function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
 
-      if (window.scrollY < 50) {
-        setActiveSection("");
-        return;
+      let current = "";
+      if (window.scrollY >= 50) {
+        LINKS.forEach((item) => {
+          const id = item.toLowerCase();
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= 150) current = id;
+        });
       }
-
-      LINKS.forEach((item) => {
-        const id = item.toLowerCase();
-        const el = document.getElementById(id);
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= 150 && rect.bottom >= 150) setActiveSection(id);
-      });
+      setActiveSection(current);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -35,10 +32,9 @@ function Navbar() {
     <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[91%] max-w-8xl">
       <div
         className={`flex items-center justify-between px-6 py-2 rounded-full transition-all duration-500
-          ${
-            scrolled
-              ? "bg-[#0B1220]/70 backdrop-blur-xl border-teal-500/20 shadow-[0_0_40px_-10px_rgba(45,212,191,0.25)]"
-              : "bg-[#0B1220]/40 border-teal-900/40"
+          ${scrolled
+            ? "bg-[#0B1220]/70 backdrop-blur-xl border-teal-500/20 shadow-[0_0_40px_-10px_rgba(45,212,191,0.25)]"
+            : "bg-[#0B1220]/40 border-teal-900/40"
           }`}
       >
         {/* Logo */}
@@ -56,11 +52,10 @@ function Navbar() {
               <a
                 key={item}
                 href={`#${id}`}
-                className={`px-4 py-2 rounded-full font-medium transition-all duration-300 ${
-                  active
+                className={`px-4 py-2 rounded-full font-medium transition-all duration-300 ${active
                     ? "bg-teal-500/15 text-teal-400"
                     : "text-gray-300 hover:bg-white/10 hover:text-white"
-                }`}
+                  }`}
               >
                 {item}
               </a>

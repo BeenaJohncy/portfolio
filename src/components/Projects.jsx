@@ -74,11 +74,11 @@ const compact = [
   },
 ];
 
-function ProjectCard({ project, index, total }) {
+function ProjectCard({ project, index }) {
   const wrapRef = useRef(null);
   const [progress, setProgress] = useState(0);
 
-  const STICKY_TOP = 112 + index * 14; // navbar height + small peek offset per card
+  const STICKY_TOP = 96 + index * 12;
 
   useEffect(() => {
     const onScroll = () => {
@@ -101,115 +101,133 @@ function ProjectCard({ project, index, total }) {
   }, [STICKY_TOP]);
 
   return (
-    // sticky is now on the WRAPPER, and the wrapper's parent is the tall list
     <div
       ref={wrapRef}
-      className="sticky mb-[18vh]"
+      className="sticky mb-[14vh]"
       style={{ top: STICKY_TOP, zIndex: index + 1 }}
     >
       <article
         style={{
+          "--top": `${STICKY_TOP}px`,
           transform: `scale(${1 - progress * 0.05})`,
           filter: `brightness(${1 - progress * 0.35})`,
         }}
         className="origin-top overflow-hidden rounded-3xl border border-teal-500/20
-                   bg-[#07161d] shadow-[0_0_60px_-20px_rgba(45,212,191,0.35)]
-                   will-change-transform"
+             bg-[#07161d] shadow-[0_0_60px_-20px_rgba(45,212,191,0.35)]
+             will-change-transform
+             md:min-h-[min(540px,calc(100svh-var(--top)-24px))]"
       >
-        <div className="grid md:grid-cols-2">
-          {/* Left: details */}
-          <div className="flex flex-col gap-5 p-4 pb-2 md:p-7">
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-xs tracking-widest text-teal-400">
-                {project.tag}
-              </span>
-              <span className="flex items-center gap-1.5 rounded-full border border-teal-500/30 px-2.5 py-0.5 font-mono text-xs text-teal-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-                {project.status}
-              </span>
-            </div>
-
-            <h3 className="text-1xl font-bold text-white md:text-5xl">
-              {project.title}
-            </h3>
-
-            {/* <button className="flex w-fit items-center gap-1.5 rounded-full border border-teal-500/30 px-3 py-1 font-mono text-[11px] tracking-wider text-teal-300 hover:bg-teal-500/10">
-              <Sparkles size={12} /> ASK ABOUT THIS
-            </button> */}
-
-            <p className="text-lg text-slate-400">{project.description}</p>
-
-            <dl className="space-y-3 border-l border-teal-500/20 pl-5 text-sm">
-              <div className="grid grid-cols-[70px_1fr] gap-3">
-                <dt className="font-mono text-xs tracking-widest text-slate-500">ROLE</dt>
-                <dd className="text-slate-200">{project.role}</dd>
-              </div>
-              <div className="grid grid-cols-[70px_1fr] gap-3">
-                <dt className="font-mono text-xs tracking-widest text-slate-500">IMPACT</dt>
-                <dd className="text-slate-400">{project.impact}</dd>
-              </div>
-            </dl>
-
-            {project.highlights && (
-              <div>
-                <p className="mb-2 font-mono text-xs tracking-widest text-slate-500">
-                  WHAT I BUILT
-                </p>
-                <ul className="space-y-1.5 text-sm text-slate-300">
-                  {project.highlights.map((h) => (
-                    <li key={h} className="flex gap-2">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-teal-400" />
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            <div className="flex flex-wrap gap-2">
-              {project.tech.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-md border border-teal-500/25 bg-teal-500/10 px-3 py-1 font-mono text-xs text-teal-300"
-                >
-                  {t}
+        <div className="grid md:max-h-[calc(100svh-var(--top)-24px)] md:grid-cols-2">
+          {/* Left: details — every size is in em, so it all scales with one font-size */}
+          <div className="project-body flex min-h-0 flex-col gap-6 p-5 md:gap-[1.7em] md:overflow-y-auto md:p-[2.2em]">
+            {/* Group 1: intro */}
+            <div className="flex flex-col gap-[0.7em]">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="font-mono text-[0.8em] tracking-widest text-teal-400">
+                  {project.tag}
                 </span>
-              ))}
+                {project.status && (
+                  <span className="flex items-center gap-1.5 rounded-full border border-teal-500/30 px-[0.8em] py-[0.15em] font-mono text-[0.8em] text-teal-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+                    {project.status}
+                  </span>
+                )}
+              </div>
+
+              <h3 className="text-2xl font-bold leading-[1.1] text-white md:text-[2.7em]">
+                {project.title}
+              </h3>
+
+              <p className="text-slate-400 md:text-[1.1em] md:leading-[1.5]">
+                {project.description}
+              </p>
             </div>
 
-            <div className="mt-auto flex gap-3 pt-2">
-              {project.live && (
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 rounded-full bg-teal-400 px-5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-teal-300"
-                >
-                  <ExternalLink size={16} /> Live demo
-                </a>
+            {/* Group 2: details */}
+            <div className="flex flex-col gap-[1.2em]">
+              <dl className="space-y-[0.6em] border-l border-teal-500/20 pl-[1.1em] md:text-[0.98em]">
+                <div className="grid grid-cols-[5.2em_1fr] gap-[0.8em]">
+                  <dt className="font-mono text-[0.75em] tracking-widest text-slate-500">ROLE</dt>
+                  <dd className="text-slate-200">{project.role}</dd>
+                </div>
+                <div className="grid grid-cols-[5.2em_1fr] gap-[0.8em]">
+                  <dt className="font-mono text-[0.75em] tracking-widest text-slate-500">IMPACT</dt>
+                  <dd className="text-slate-400">{project.impact}</dd>
+                </div>
+              </dl>
+
+              {project.highlights && (
+                <div>
+                  <p className="mb-[0.6em] font-mono text-[0.75em] tracking-widest text-slate-500">
+                    WHAT I BUILT
+                  </p>
+                  <ul className="space-y-[0.55em] text-slate-300 md:text-[0.98em]">
+                    {project.highlights.map((h) => (
+                      <li key={h} className="flex gap-[0.7em]">
+                        <span className="mt-[0.6em] h-[0.3em] w-[0.3em] shrink-0 rounded-full bg-teal-400" />
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
-              {project.source && (
-                <a
-                  href={project.source}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 rounded-full border border-slate-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/5"
-                >
-                  <Github size={16} /> Source
-                </a>
+            </div>
+
+            {/* Group 3: tech + links */}
+            <div className="flex flex-col gap-[1.2em]">
+              <div className="flex flex-wrap gap-[0.5em]">
+                {project.tech.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-md border border-teal-500/25 bg-teal-500/10 px-[0.9em] py-[0.25em] font-mono text-[0.8em] text-teal-300"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+
+              {(project.live || project.source) && (
+                <div className="flex gap-[0.9em] text-[0.95em]">
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-[0.5em] rounded-full bg-teal-400 px-[1.5em] py-[0.65em] font-semibold text-slate-900 hover:bg-teal-300"
+                    >
+                      <ExternalLink size="1.1em" /> Live demo
+                    </a>
+                  )}
+                  {project.source && (
+                    <a
+                      href={project.source}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-[0.5em] rounded-full border border-slate-600 px-[1.5em] py-[0.65em] font-semibold text-white hover:bg-white/5"
+                    >
+                      <Github size="1.1em" /> Source
+                    </a>
+                  )}
+                </div>
               )}
             </div>
           </div>
 
           {/* Right: screenshot */}
-          <div className="border-t border-teal-500/10 bg-[#050f14] p-4 md:border-l md:border-t-0 md:p-6">
-            <div className="h-full min-h-[240px] overflow-hidden rounded-2xl bg-white">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="h-full w-full object-cover object-top"
-                loading="lazy"
-              />
+          <div className="min-h-0 border-t border-teal-500/10 bg-[#050f14] p-4 md:border-l md:border-t-0 md:p-5">
+            <div className="h-full min-h-[220px] overflow-hidden rounded-2xl bg-[#0b1f28]">
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="h-full w-full object-cover object-top"
+                  loading="lazy"
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center font-mono text-xs tracking-widest text-slate-600">
+                  SCREENSHOT COMING SOON
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -254,7 +272,7 @@ function MoreProjects() {
 
 export default function Work() {
   return (
-    <section id="work" className="relative px-4 py-20 md:px-10">
+    <section id="projects" className="relative px-4 py-20 md:px-10">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 flex items-center gap-4">
           <span className="font-mono text-sm tracking-[0.25em] text-teal-300">
