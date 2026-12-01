@@ -11,27 +11,27 @@ import logo from "../assets/logo.png";
 // Optional: pass onAsk={(prompt) => openChat(prompt)} to wire the chips to Bleez
 const STATS = [
   {
-    value: "4",
-    label: "LMS role modules",
-    text: "Admin, College, Trainer and Student modules for a Learning Management System, built on secure REST APIs with role-based access control.",
+    value: "LMS",
+    label: "Backend, end to end",
+    text: "Designed the full backend of a Learning Management System with Admin, College, Trainer and Student modules: REST APIs, database architecture and role-based access.",
     prompt: "Tell me about the Learning Management System project",
   },
   {
-    value: "3",
-    label: "Product domains",
-    text: "REST APIs and web apps for AI platforms, learning management systems and robot controller systems, from requirements to deployment.",
-    prompt: "What kinds of products has Beena built?",
+    value: "AI",
+    label: "Data exchange APIs",
+    text: "Built the secure APIs and Redis-backed queues that move AI detection results and images between processing systems and client applications.",
+    prompt: "Tell me about the AI Data Transfer API Platform",
   },
   {
-    value: "2+",
-    label: "Years in production",
-    text: "Shipped and maintained Python and full-stack applications across two companies, including debugging, testing and routine database upkeep.",
-    prompt: "Tell me about Beena's work experience",
+    value: "SPML",
+    label: "Backend, then frontend",
+    text: "Architected the backend of a real-time attendance and anomaly dashboard, and later took over its React frontend as well.",
+    prompt: "Tell me about the SPML dashboard",
   },
   {
-    value: "Redis",
-    label: "Performance layer",
-    text: "Cut response times with SQL query optimization, database indexing and Redis caching, plus JWT authentication for secure APIs.",
+    value: "SQL",
+    label: "Performance",
+    text: "Query optimization, indexing and Redis caching to keep APIs fast, with JWT authentication on the endpoints.",
     prompt: "How does Beena improve application performance?",
   },
 ];
@@ -101,9 +101,9 @@ const About = ({ onAsk }) => {
                   <span className="w-2 h-2 rounded-full bg-teal-400" />
                   Open to new roles
                 </span>
-                <button className="flex items-center gap-2 bg-teal-400 text-black font-semibold px-5 py-2.5 rounded-full hover:bg-teal-300 transition-colors">
+                <a href="/Beena-Resume.pdf" download className="flex items-center gap-2 bg-teal-400 text-black font-semibold px-5 py-2.5 rounded-full hover:bg-teal-300 transition-colors">
                   <DownloadIcon size={16} /> Resume
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -116,10 +116,11 @@ const About = ({ onAsk }) => {
                 <img src={logo} alt="" className="w-10 h-10 object-contain" />
               </div>
               <p className="text-gray-300 text-lg leading-7" >
-                I focus on the engineering that keeps an application healthy
-                after release: designing REST APIs, optimizing databases,
-                caching what matters, and building responsive React
-                interfaces on top.
+                I work mostly on the backend: REST APIs in Flask and Node.js,
+                database design, indexing and Redis caching. I started at
+                Phantom Digital Effects fixing Python production tools, and
+                at MiBOT I now build the services behind AI, learning and
+                robotics products, plus the React dashboards that use them.
               </p>
             </div>
 
@@ -134,12 +135,14 @@ const About = ({ onAsk }) => {
                     Growth
                   </p>
                   <h3 className="text-3xl md:text-3xl font-bold mt-2">
-                    Promoted to Senior Full-Stack Developer
+                    Senior Full-Stack Developer at MiBOT
                   </h3>
                   <p className="text-gray-400 mt-4 text-lg leading-8">
                     Joined MiBOT Ventures as a Full-Stack Developer in April
-                    2025 and moved up to Senior in December 2025, while
-                    mentoring interns and delivering on deadline.
+                    2025 and became Senior Full-Stack Developer in December
+                    2025. I also mentor the full-stack interns, introducing
+                    them to our projects and giving them small tasks from the
+                    codebase.
                   </p>
                 </div>
               </div>

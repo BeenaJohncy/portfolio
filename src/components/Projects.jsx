@@ -8,7 +8,7 @@ const featured = [
     title: "SPML Attendance & Anomaly Monitoring",
     description:
       "Real-time dashboard that receives AI detections over APIs and WebSockets and shows attendance, a live headcount, and safety alerts.",
-    role: "Backend APIs, real-time data flow, authentication, and dashboard",
+    role: "Full backend architecture, APIs, real-time data flow and authentication; took over the React frontend after it was first built by a teammate",
     impact:
       "Flags unauthorized entry, visitors, and fire/smoke events as they happen and sends email alerts.",
     highlights: [
@@ -27,9 +27,9 @@ const featured = [
     title: "AI Data Transfer API Platform",
     description:
       "Secure API layer that carries AI detection results and images from processing systems to databases and client applications.",
-    role: "Designed and built the transfer APIs",
+    role: "API developer: designed and built the transfer APIs",
     impact:
-      "Used across multiple AI projects, so detection output reaches databases and dashboards reliably.",
+      "Detection output and images reach databases and dashboards over authenticated, encrypted channels.",
     highlights: [
       "Secure REST APIs between AI services and client applications",
       "Encrypted image transfer",
@@ -47,7 +47,7 @@ const featured = [
     title: "Learning Management System",
     description:
       "LMS with separate Admin, College, Trainer, and Student modules.",
-    role: "Full-stack development, including the secure REST APIs",
+    role: "Built the entire backend: REST APIs and database architecture",
     impact:
       "Role-based access control makes sure each user only sees what their module allows.",
     highlights: [
@@ -64,6 +64,7 @@ const featured = [
 const compact = [
   {
     title: "KH Attendance Dashboard",
+    note: "Solo project",
     text: "Processes the Excel attendance data saved by the AI system and displays it in a clean dashboard.",
     tech: ["Python", "Flask", "HTML", "CSS", "Bootstrap"],
   },
@@ -252,6 +253,7 @@ function MoreProjects() {
             className="rounded-2xl border border-teal-500/20 bg-[#07161d] p-6"
           >
             <h4 className="text-xl font-semibold text-white">{p.title}</h4>
+            {p.note && <p className="mt-1 font-mono text-xs text-teal-400">{p.note}</p>}
             <p className="mt-2 text-sm text-slate-400">{p.text}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {p.tech.map((t) => (

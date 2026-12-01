@@ -3,42 +3,49 @@ import { Briefcase, Calendar, MapPin, SparklesIcon } from "lucide-react";
 
 const experiences = [
   {
-    role: "Senior Full Stack Developer",
+    role: "Senior Full-Stack Developer",
     company: "MiBOT Ventures India Pvt Ltd",
     location: "Chennai, Tamil Nadu",
     duration: "Dec 2025 - Present",
     points: [
-      "Develop full-stack web applications using React, Node.js, Express.js, MySQL, and Redis.",
-      "Designed and built scalable REST APIs for Learning Management System (LMS) and AI-based platforms.",
-      "Optimized backend performance through SQL query tuning and Redis caching.",
-      "Participate in system architecture discussions and implement scalable backend solutions.",
-      "Mentor junior developers and contribute throughout the Software Development Life Cycle (SDLC).",
+      "Own the backend of AI, LMS and robot-controller products: REST APIs in Flask and Node.js, database design, authentication and caching.",
+      "Tune SQL queries, add indexes and use Redis caching to keep APIs responsive as data grows.",
+      "Build the backend services that carry AI detection data and images between processing systems and client applications.",
+      "Work on the React side of dashboards as well, so API and UI are designed together.",
+      "Mentor full-stack interns: walk them through our projects and assign small tasks from the codebase.",
     ],
   },
   {
-    role: "Full Stack Developer",
+    role: "Full-Stack Developer",
     company: "MiBOT Ventures India Pvt Ltd",
     location: "Chennai, Tamil Nadu",
     duration: "Apr 2025 - Nov 2025",
     points: [
-      "Built production-ready full-stack applications using React, Flask, Node.js, MySQL, and Redis.",
-      "Developed secure REST APIs for AI platforms, LMS, and Robot Controller systems.",
-      "Integrated frontend applications with backend services and databases.",
-      "Worked closely with the team from requirement analysis to deployment.",
-      "Focused on writing clean, maintainable, and scalable code.",
+      "Joined as a Full-Stack Developer and built REST APIs for AI platforms, a Learning Management System and Robot Controller applications using Python Flask and Node.js.",
+      "Designed and built the full LMS backend, including the APIs and the database architecture.",
+      "Implemented secure data exchange between AI systems and client applications.",
+      "Integrated APIs into web applications and dashboards built with React.",
     ],
   },
   {
     role: "Python Developer Trainee",
     company: "Phantom Digital Effects Ltd",
     location: "Chennai, Tamil Nadu",
-    duration: "Jan 2024 - Mar 2025",
+    duration: "Jun 2024 - Mar 2025",
     points: [
-      "Enhanced Python-based production tools by implementing new features and resolving issues.",
-      "Reduced production bugs through debugging, testing, and code optimization.",
-      "Wrote SQL queries and maintained databases to improve data reliability.",
-      "Collaborated with senior developers to improve workflow efficiency.",
-      "Gained hands-on experience with production software development and debugging.",
+      "Promoted from intern to trainee after the first months on the team.",
+      "Added features to Python-based production tools and fixed issues in them.",
+      "Debugged production problems, tested fixes and improved application reliability.",
+    ],
+  },
+  {
+    role: "Python Developer Intern",
+    company: "Phantom Digital Effects Ltd",
+    location: "Chennai, Tamil Nadu",
+    duration: "Jan 2024 - May 2024",
+    points: [
+      "Started on the team working with Python-based production tools.",
+      "Picked up debugging and testing in a live production environment.",
     ],
   },
   {
@@ -47,10 +54,7 @@ const experiences = [
     location: "Chennai, Tamil Nadu",
     duration: "Jun 2023 - Dec 2023",
     points: [
-      "Worked on frontend and backend development using modern web technologies.",
-      "Learned software development best practices and Agile workflows.",
-      "Assisted in developing and testing application features.",
-      "Collaborated with the development team to resolve bugs and improve application quality.",
+      "Learning-focused internship covering web development fundamentals and how a software team works.",
     ],
   },
 ];
@@ -111,9 +115,9 @@ const Experience = ({ onAsk }) => {
             </h2>
 
             <p className="mt-8 text-gray-400 leading-8">
-              I've grown from developing Python applications to building
-              scalable full-stack web applications with React, Node.js, Express
-              and MySQL.
+              I started by fixing and extending Python production tools, and now
+              build and own backend systems for AI, learning and robotics
+              products, with React on top.
             </p>
 
             <h3 className="mt-12 text-2xl font-semibold text-white">

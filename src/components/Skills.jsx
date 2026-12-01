@@ -16,7 +16,7 @@ const SKILL_GROUPS = [
     icon: Server,
     blurb:
       "What I use day to day to build services for AI platforms, an LMS and robot controller apps.",
-    items: ["Python", "Flask", "Node.js", "Express.js", "WebSocket", "JavaScript"],
+    items: ["Python", "Flask", "Node.js", "Express.js", "WebSocket", "JavaScript", "SQL"],
   },
   {
     id: "api",
@@ -29,7 +29,6 @@ const SKILL_GROUPS = [
       "API Integration",
       "JWT Authentication",
       "Secure Data Transfer",
-      "Postman",
     ],
   },
   {
