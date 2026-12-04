@@ -48,12 +48,6 @@ const ApiCard = ({ onAskBleez }) => (
     aria-label="Developer profile shown as a JSON API response"
     className="relative mt-14 lg:mt-0"
   >
-    {/* Bleez perched on the card corner */}
-    <img
-      src={mascot}
-      alt=""
-      className="pointer-events-none absolute -top-14 right-6 z-10 h-24 w-24 -scale-x-100 object-contain motion-safe:animate-float sm:-top-16 sm:h-28 sm:w-28"
-    />
 
     <div className="relative overflow-hidden rounded-2xl border border-teal-900/60 bg-[#0B1220] shadow-2xl shadow-teal-950/40">
       {/* Request bar */}
@@ -180,16 +174,6 @@ const Hero = ({ onAskBleez }) => {
         {/* Right */}
         <ApiCard onAskBleez={onAskBleez} />
       </main>
-
-      {/* Floating chat button */}
-      <button
-        type="button"
-        onClick={onAskBleez}
-        aria-label="Chat with Bleez"
-        className="fixed bottom-8 right-8 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-teal-400 text-black shadow-lg shadow-teal-500/30 transition-transform hover:scale-110"
-      >
-        <MessageCircleIcon size={28} />
-      </button>
     </section>
   );
 };

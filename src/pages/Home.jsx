@@ -8,6 +8,8 @@ import Skills from "../components/Skills";
 import Experience from "../components/Experience";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
+import ChatWidget from "../components/ChatWidget";
+
 
 function Home() {
   return (
@@ -16,12 +18,13 @@ function Home() {
       <main>
         <Hero />
         <About />
-        <Experience/>
+        <Experience />
         <Projects />
         <Skills />
-        <Contact/>
+        <Contact />
       </main>
-      <Footer/>
+      <Footer />
+      <ChatWidget />
     </div>
   );
 }
