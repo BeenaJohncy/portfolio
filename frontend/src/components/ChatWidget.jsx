@@ -172,7 +172,7 @@ export default function ChatWidget({ open, setOpen, question }) {
 
             <div className="flex items-start justify-end motion-safe:animate-float">
                 {!open && !hasOpened && (
-                    <div className="relative mt-5 max-w-[9.5rem] sm:mt-10 rounded-lg border border-teal-900/60 bg-[#0B1220] px-3 py-2 text-xs text-gray-300 shadow-lg sm:max-w-none sm:text-sm">
+                    <div className="relative mt-5 max-w-[9.5rem] sm:mt-7 rounded-lg border border-teal-900/60 bg-[#0B1220] px-3 py-2 text-xs text-gray-300 shadow-lg sm:max-w-none sm:text-sm">
                         Didn&apos;t find something? Ask me.
                         <span
                             aria-hidden="true"
@@ -180,12 +180,13 @@ export default function ChatWidget({ open, setOpen, question }) {
                         />
                     </div>
                 )}
+
                 <button
                     type="button"
                     onClick={() => setOpen((o) => !o)}
                     aria-expanded={open}
                     aria-label={open ? "Close chat with Bleez" : "Chat with Bleez"}
-                    className="mt-3 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+                    className="relative z-10 mt-3 rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
                 >
                     <img
                         src={mascot}

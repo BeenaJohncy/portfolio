@@ -1,4 +1,5 @@
-// src/pages/Home.jsx
+
+import { useState } from "react";
 
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
@@ -10,21 +11,32 @@ import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import ChatWidget from "../components/ChatWidget";
 
-
 function Home() {
+  const [chatOpen, setChatOpen] = useState(false);
+
+  const handleAskBleez = () => {
+    setChatOpen(true);
+  };
+
   return (
     <div className="bg-[#020817] min-h-screen">
       <Navbar />
+
       <main>
-        <Hero />
+        <Hero onAskBleez={handleAskBleez} />
         <About />
         <Experience />
         <Projects />
         <Skills />
         <Contact />
       </main>
+
       <Footer />
-      <ChatWidget />
+
+      <ChatWidget
+        open={chatOpen}
+        setOpen={setChatOpen}
+      />
     </div>
   );
 }
