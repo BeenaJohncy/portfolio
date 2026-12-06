@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import mascot from "../assets/mascot.png";
 
@@ -15,21 +16,26 @@ export default function ChatWidget({ open, setOpen, question }) {
     const [loading, setLoading] = useState(false);
     const [slow, setSlow] = useState(false);
     const [error, setError] = useState("");
+    const [hasOpened, setHasOpened] = useState(false);
+
     const listRef = useRef(null);
     const inputRef = useRef(null);
     const handledId = useRef(null);
-    const [hasOpened, setHasOpened] = useState(false);
-    if (open && !hasOpened) setHasOpened(true); // hide the tag once chat has been opened
 
     useEffect(() => {
-        listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
+        listRef.current?.scrollTo({
+            top: listRef.current.scrollHeight,
+            behavior: "smooth",
+        });
     }, [messages, loading]);
 
     useEffect(() => {
-        if (open) inputRef.current?.focus();
+        if (open) {
+            setHasOpened(true);
+            inputRef.current?.focus();
+        }
     }, [open]);
 
-    // When a page button asks Bleez a question, send it once.
     useEffect(() => {
         if (question && question.id !== handledId.current) {
             handledId.current = question.id;
@@ -39,23 +45,27 @@ export default function ChatWidget({ open, setOpen, question }) {
     }, [question]);
 
     async function send(text) {
-        const question = text.trim();
-        if (!question || loading) return;
-        const next = [...messages, { role: "user", content: question }];
+        const prompt = text.trim();
+        if (!prompt || loading) return;
+
+        const next = [...messages, { role: "user", content: prompt }];
         setMessages(next);
         setInput("");
         setError("");
         setLoading(true);
         setSlow(false);
-        // A sleeping free-tier server can take a while to answer the first request.
+
         const slowTimer = setTimeout(() => setSlow(true), 6000);
+
         try {
             const res = await fetch(`${API_URL}/chat`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ messages: next }),
             });
+
             const data = await res.json().catch(() => ({}));
+
             if (!res.ok) {
                 throw new Error(
                     res.status === 429
@@ -63,7 +73,11 @@ export default function ChatWidget({ open, setOpen, question }) {
                         : data.error || "Something went wrong."
                 );
             }
-            setMessages([...next, { role: "assistant", content: data.answer }]);
+
+            setMessages([
+                ...next,
+                { role: "assistant", content: data.answer },
+            ]);
         } catch (e) {
             setError(
                 e instanceof TypeError
@@ -78,91 +92,181 @@ export default function ChatWidget({ open, setOpen, question }) {
     }
 
     return (
-        <div className="fixed bottom-0 right-2 z-50 sm:right-4">
+        <div className="fixed bottom-3 right-2 z-50 sm:right-5">
+
+            {/* Chat window */}
             {open && (
                 <section
                     role="dialog"
                     aria-label="Chat with Bleez"
-                    onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-                    className="mb-3 flex h-[28rem] max-h-[calc(100dvh-6rem)] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-lg border border-white/10 bg-neutral-950 shadow-xl"
+                    onKeyDown={(e) =>
+                        e.key === "Escape" && setOpen(false)
+                    }
+                    className="
+                        mb-3 flex h-[28rem]
+                        max-h-[calc(100dvh-7rem)]
+                        w-[calc(100vw-1.5rem)] max-w-sm
+                        flex-col overflow-hidden rounded-2xl
+                        border border-teal-500/20
+                        bg-[#101D2A]
+                        shadow-[0_12px_50px_rgba(0,0,0,0.4)]
+                    "
                 >
-                    <header className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-                        <div>
-                            <h2 className="text-sm font-semibold text-white">Bleez</h2>
-                            <p className="text-xs text-neutral-400">
-                                Answers questions about Beena's work
-                            </p>
+                    {/* Header */}
+                    <header className="
+                        flex items-center justify-between
+                        border-b border-teal-500/15
+                        bg-[#142638] px-4 py-3
+                    ">
+                        <div className="flex items-center gap-2">
+                            <div className="
+                                flex h-9 w-9 items-center justify-center
+                                rounded-full bg-teal-400/10
+                                text-teal-300
+                            ">
+                                ✦
+                            </div>
+                            <div>
+                                <h2 className="text-sm font-semibold text-white">
+                                    Bleez
+                                </h2>
+                                <p className="text-xs text-teal-200/60">
+                                    Beena's Portfolio Assistant
+                                </p>
+                            </div>
                         </div>
+
                         <button
                             onClick={() => setOpen(false)}
                             aria-label="Close chat"
-                            className="rounded p-1 text-neutral-400 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+                            className="
+                                rounded-lg px-2 py-1
+                                text-slate-400 transition
+                                hover:bg-white/5 hover:text-white
+                            "
                         >
                             ✕
                         </button>
                     </header>
 
+                    {/* Messages */}
                     <div
                         ref={listRef}
                         aria-live="polite"
-                        className="flex-1 space-y-3 overflow-y-auto px-4 py-3 text-sm"
+                        className="
+                            flex-1 space-y-3 overflow-y-auto
+                            bg-[#101D2A] px-4 py-4 text-sm
+                        "
                     >
                         {messages.length === 0 && (
-                            <div className="space-y-2">
-                                <p className="text-neutral-300">
-                                    Ask about Beena's experience, projects or stack.
+                            <div className="space-y-3">
+                                <div className="
+                                    rounded-xl border border-teal-400/10
+                                    bg-[#172A3A] p-3
+                                ">
+                                    <p className="text-sm text-slate-200">
+                                        Hey! I'm Bleez 👋
+                                    </p>
+                                    <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                                        Ask me about Beena's experience,
+                                        projects or technical skills.
+                                    </p>
+                                </div>
+
+                                <p className="text-xs font-medium text-teal-200/60">
+                                    TRY ASKING
                                 </p>
+
                                 {SUGGESTIONS.map((s) => (
                                     <button
                                         key={s}
                                         onClick={() => send(s)}
-                                        className="block w-full rounded border border-white/10 px-3 py-2 text-left text-neutral-200 hover:border-teal-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+                                        className="
+                                            block w-full rounded-xl
+                                            border border-teal-500/15
+                                            bg-[#172A3A] px-3 py-2.5
+                                            text-left text-xs text-slate-200
+                                            transition hover:border-teal-400/50
+                                            hover:bg-teal-400/5
+                                            focus-visible:ring-2
+                                            focus-visible:ring-teal-400
+                                        "
                                     >
-                                        {s}
+                                        {s} →
                                     </button>
                                 ))}
                             </div>
                         )}
+
                         {messages.map((m, i) => (
                             <p
                                 key={i}
                                 className={
                                     m.role === "user"
-                                        ? "ml-8 rounded bg-teal-400 px-3 py-2 text-neutral-950"
-                                        : "mr-8 whitespace-pre-wrap rounded bg-white/5 px-3 py-2 text-neutral-100"
+                                        ? "ml-8 rounded-2xl rounded-br-sm bg-teal-400 px-3 py-2.5 text-slate-950"
+                                        : "mr-8 whitespace-pre-wrap rounded-2xl rounded-bl-sm border border-teal-500/10 bg-[#1A3042] px-3 py-2.5 text-slate-200"
                                 }
                             >
                                 {m.content}
                             </p>
                         ))}
+
                         {loading && (
-                            <p className="mr-8 rounded bg-white/5 px-3 py-2 text-neutral-400">
-                                {slow ? "Bleez is waking up, one moment…" : "Thinking…"}
+                            <p className="
+                                mr-8 rounded-xl bg-[#1A3042]
+                                px-3 py-2.5 text-xs text-teal-200/70
+                            ">
+                                {slow
+                                    ? "Bleez is waking up, one moment…"
+                                    : "Thinking…"}
                             </p>
                         )}
-                        {error && <p className="text-red-400">{error}</p>}
+
+                        {error && (
+                            <p className="rounded-lg bg-red-400/10 px-3 py-2 text-xs text-red-300">
+                                {error}
+                            </p>
+                        )}
                     </div>
 
+                    {/* Input */}
                     <form
                         onSubmit={(e) => {
                             e.preventDefault();
                             send(input);
                         }}
-                        className="flex gap-2 border-t border-white/10 p-3"
+                        className="
+                            flex gap-2 border-t border-teal-500/15
+                            bg-[#142638] p-3
+                        "
                     >
                         <input
                             ref={inputRef}
                             value={input}
                             onChange={(e) => setInput(e.target.value)}
                             maxLength={500}
-                            placeholder="Ask a question"
+                            placeholder="Ask Bleez anything..."
                             aria-label="Your question"
-                            className="min-w-0 flex-1 rounded border border-white/10 bg-transparent px-3 py-2 text-sm text-white placeholder-neutral-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+                            className="
+                                min-w-0 flex-1 rounded-xl
+                                border border-teal-500/15
+                                bg-[#101D2A] px-3 py-2
+                                text-sm text-white
+                                placeholder:text-slate-500
+                                focus:border-teal-400/50
+                                focus:outline-none
+                            "
                         />
+
                         <button
                             type="submit"
                             disabled={loading || !input.trim()}
-                            className="rounded bg-teal-400 px-4 py-2 text-sm font-medium text-neutral-950 disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                            className="
+                                rounded-xl bg-teal-400 px-4 py-2
+                                text-sm font-semibold text-slate-950
+                                transition hover:bg-teal-300
+                                disabled:opacity-40
+                            "
                         >
                             Send
                         </button>
@@ -170,13 +274,28 @@ export default function ChatWidget({ open, setOpen, question }) {
                 </section>
             )}
 
-            <div className="flex items-start justify-end motion-safe:animate-float">
+            {/* Mascot and speech bubble */}
+            <div className="flex items-center justify-end gap-1 motion-safe:animate-float">
+
                 {!open && !hasOpened && (
-                    <div className="relative mt-5 max-w-[9.5rem] sm:mt-7 rounded-lg border border-teal-900/60 bg-[#0B1220] px-3 py-2 text-xs text-gray-300 shadow-lg sm:max-w-none sm:text-sm">
-                        Didn&apos;t find something? Ask me.
+                    <div className="
+                        relative max-w-[10rem]
+                        rounded-xl border border-teal-400/20
+                        bg-[#172A3A] px-3 py-2
+                        text-xs leading-relaxed text-slate-200
+                        shadow-lg sm:max-w-none sm:text-sm
+                    ">
+                        Didn't find something? Ask me.
+
+                        {/* Bubble pointer */}
                         <span
                             aria-hidden="true"
-                            className="absolute -right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 border-r border-t border-teal-900/60 bg-[#0B1220]"
+                            className="
+                                absolute -right-1.5 top-1/2
+                                h-3 w-3 -translate-y-1/2
+                                rotate-45 border-r border-t
+                                border-teal-400/20 bg-[#172A3A]
+                            "
                         />
                     </div>
                 )}
@@ -185,13 +304,24 @@ export default function ChatWidget({ open, setOpen, question }) {
                     type="button"
                     onClick={() => setOpen((o) => !o)}
                     aria-expanded={open}
-                    aria-label={open ? "Close chat with Bleez" : "Chat with Bleez"}
-                    className="relative z-10 mt-3 rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+                    aria-label={
+                        open ? "Close chat with Bleez" : "Chat with Bleez"
+                    }
+                    className="
+                        relative z-10 shrink-0 cursor-pointer
+                        rounded-full focus:outline-none
+                        focus-visible:ring-2
+                        focus-visible:ring-teal-400
+                    "
                 >
                     <img
                         src={mascot}
                         alt=""
-                        className="h-20 w-20 object-contain drop-shadow-lg transition-transform hover:scale-105 sm:h-24 sm:w-24"
+                        className="
+                            h-20 w-20 object-contain
+                            drop-shadow-lg transition-transform
+                            hover:scale-105 sm:h-24 sm:w-24
+                        "
                     />
                 </button>
             </div>
