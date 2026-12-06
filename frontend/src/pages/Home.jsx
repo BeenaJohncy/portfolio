@@ -30,9 +30,7 @@ function Home() {
         <Skills />
         <Contact />
       </main>
-
-      <Footer />
-
+      <Footer onAskBleez={handleAskBleez} />
       <ChatWidget
         open={chatOpen}
         setOpen={setChatOpen}

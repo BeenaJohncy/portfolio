@@ -92,7 +92,7 @@ export default function ChatWidget({ open, setOpen, question }) {
     }
 
     return (
-        <div className="fixed bottom-3 right-2 z-50 sm:right-5">
+        <div className="fixed bottom-1 right-2 z-50 sm:right-5">
 
             {/* Chat window */}
             {open && (

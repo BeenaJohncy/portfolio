@@ -5,7 +5,6 @@ import {
   ArrowRightIcon,
   MessageCircleIcon,
 } from "lucide-react";
-import mascot from "../assets/mascot.png";
 
 const STATS = [
   { value: "2+", label: "Years of experience" },
