@@ -3,9 +3,9 @@ import { Mail, Linkedin, Github, ArrowUp, Download, MessageCircle } from "lucide
 import mascot from "../assets/mascot.png";
 
 const EMAIL = "beenajohncy2002@gmail.com";
-const LINKEDIN_URL = "https://www.linkedin.com/in/your-handle"; // TODO: replace
-const GITHUB_URL = "https://github.com/your-handle";            // TODO: replace
-const RESUME_URL = "/Beena-Resume.pdf";                         // place file in /public
+const LINKEDIN_URL = "https://www.linkedin.com/in/beena-johncy-490182293"; 
+const GITHUB_URL = "https://github.com/BeenaJohncy";            
+const RESUME_URL = "/Beena-Resume.pdf";                         
 
 const socials = [
     { label: "Email", href: `mailto:${EMAIL}`, Icon: Mail },

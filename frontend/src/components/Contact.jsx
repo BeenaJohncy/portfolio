@@ -4,10 +4,10 @@ import { Mail, Linkedin, Github, Download, Send, ArrowUpRight, Briefcase, Chevro
 const EMAIL = "beenajohncy2002@gmail.com";
 const LINKS = [
   { label: "Email", value: EMAIL, href: `mailto:${EMAIL}`, Icon: Mail },
-  { label: "LinkedIn", value: "linkedin.com/in/your-handle", href: "https://linkedin.com/in/your-handle", Icon: Linkedin },
-  { label: "GitHub", value: "github.com/your-handle", href: "https://github.com/your-handle", Icon: Github },
+  { label: "LinkedIn", value: "linkedin.com/in/beena-johncy-490182293", href: "https://www.linkedin.com/in/beena-johncy-490182293", Icon: Linkedin },
+  { label: "GitHub", value: "github.com/BeenaJohncy", href: "https://github.com/BeenaJohncy", Icon: Github },
 ];
-const REASONS = ["Hiring", "Project / Freelance", "Collaboration", "Other"];
+const REASONS = ["Hiring", "Project / Freelance", "Other"];
 
 const field =
   "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-slate-100 placeholder:text-slate-500 " +
