@@ -30,24 +30,25 @@ export default function Contact() {
     setErrorMsg("");
 
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch(`https://formsubmit.co/ajax/ece1793375989e2378dc019aefa84d57`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          access_key: import.meta.env.VITE_WEB3FORMS_KEY,
-          subject: `Portfolio: ${data.get("reason")} enquiry from ${data.get("name")}`,
-          from_name: "Portfolio Contact Form",
+          _subject: `Portfolio: ${data.get("reason")} enquiry from ${data.get("name")}`,
+          _captcha: "false",
+          _template: "table",
           name: data.get("name"),
-          email: data.get("email"), // becomes the reply-to address
+          email: data.get("email"), // used as the reply-to address
           reason: data.get("reason"),
           message: data.get("message"),
         }),
       });
       const json = await res.json();
-      if (!res.ok || !json.success) throw new Error(json.message || "Request failed");
+      if (!res.ok || String(json.success) !== "true") throw new Error(json.message || "Request failed");
       setStatus("success");
       form.reset();
     } catch (err) {
+      console.error("Contact form error:", err);
       setErrorMsg(`Couldn't send right now. You can email me directly at ${EMAIL}.`);
       setStatus("error");
     }

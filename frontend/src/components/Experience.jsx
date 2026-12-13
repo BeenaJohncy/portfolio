@@ -8,7 +8,7 @@ const experiences = [
     location: "Chennai, Tamil Nadu",
     duration: "Dec 2025 - Present",
     points: [
-      "Own the backend of AI, LMS and robot-controller products: REST APIs in Flask and Node.js, database design, authentication and caching.",
+      "Own the backend of AI, LMS and robot-controller products: REST APIs in Flask, FastAPI and Node.js, database design, authentication and caching.",
       "Tune SQL queries, add indexes and use Redis caching to keep APIs responsive as data grows.",
       "Build the backend services that carry AI detection data and images between processing systems and client applications.",
       "Work on the React side of dashboards as well, so API and UI are designed together.",

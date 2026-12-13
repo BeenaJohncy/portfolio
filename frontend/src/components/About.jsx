@@ -36,15 +36,6 @@ const STATS = [
   },
 ];
 
-const AskChip = ({ prompt, onAsk }) => (
-  <button
-    onClick={() => onAsk?.(prompt)}
-    className="mt-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-teal-900/60 text-teal-400/80 font-mono text-[11px] uppercase tracking-wider hover:bg-teal-500/10 hover:text-teal-300 transition-colors"
-  >
-    <SparklesIcon size={12} /> Ask about this
-  </button>
-);
-
 const About = ({ onAsk }) => {
   return (
     <section id="about" className="relative bg-[#020817] text-white py-24">
@@ -116,7 +107,7 @@ const About = ({ onAsk }) => {
                 <img src={logo} alt="" className="w-10 h-10 object-contain" />
               </div>
               <p className="text-gray-300 text-lg leading-7" >
-                I work mostly on the backend: REST APIs in Flask and Node.js,
+                I work mostly on the backend: REST APIs in Flask, FastAPI and Node.js,
                 database design, indexing and Redis caching. I started at
                 Phantom Digital Effects fixing Python production tools, and
                 at MiBOT I now build the services behind AI, learning and
@@ -162,9 +153,6 @@ const About = ({ onAsk }) => {
                     </span>
                   </div>
                   <p className="text-gray-400 leading-8 mt-4 grow">{s.text}</p>
-                  <div>
-                    <AskChip prompt={s.prompt} onAsk={onAsk} />
-                  </div>
                 </div>
               ))}
             </div>

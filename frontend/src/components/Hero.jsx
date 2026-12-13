@@ -136,7 +136,7 @@ const Hero = ({ onAskBleez }) => {
           </h2>
 
           <p className="max-w-xl text-lg leading-relaxed text-gray-400">
-            I build REST APIs and web applications with Flask, Node.js and
+            I build REST APIs and web applications with Flask, FastAPI, Node.js and
             React, then make them fast and reliable with SQL optimization and
             Redis caching.
           </p>
