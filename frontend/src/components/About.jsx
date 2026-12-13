@@ -6,7 +6,7 @@ import {
   SparklesIcon,
   TrendingUpIcon,
 } from "lucide-react";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.webp";
 
 // Optional: pass onAsk={(prompt) => openChat(prompt)} to wire the chips to Bleez
 const STATS = [

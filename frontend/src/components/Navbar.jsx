@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { DownloadIcon } from "lucide-react";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.webp";
 
 const LINKS = ["About", "Experience", "Projects", "Skills", "Contact"];
 

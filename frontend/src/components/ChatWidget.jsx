@@ -1,6 +1,6 @@
 
 import { useEffect, useRef, useState } from "react";
-import mascot from "../assets/mascot.png";
+import mascot from "../assets/mascot.webp";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 

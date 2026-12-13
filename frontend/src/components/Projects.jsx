@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ExternalLink, Github, Sparkles } from "lucide-react";
 
+import portfolioChatbot from "../assets/projects/portfolio-chatbot.webp";
+
 const featured = [
   {
     tag: "AI MONITORING · LIVE DASHBOARD",
@@ -56,6 +58,25 @@ const featured = [
     ],
     tech: ["React.js", "Node.js", "MySQL"],
     image: "",
+    live: "",
+    source: "",
+  },
+  {
+    tag: "LLM INTEGRATION · PORTFOLIO CHATBOT",
+    status: "",
+    title: "AI-Powered Portfolio Assistant",
+    role: "Built the Gemini API integration and Flask backend, and the React chat interface",
+    impact:
+      "Recruiters get answers about my projects and stack without reading every section.",
+    description:
+      "The chatbot on this site. It answers recruiter questions from a structured Markdown knowledge base.",
+    highlights: [
+      "Loads only the relevant Markdown files per question, cutting token usage",
+      "Prompt rules keep answers within my real experience",
+      "API key stays on the backend, never in the browser",
+    ],
+    tech: ["Gemini API", "Flask", "React", "Markdown KB"],
+    image: portfolioChatbot,
     live: "",
     source: "",
   },
@@ -142,6 +163,16 @@ function ProjectCard({ project, index }) {
               <p className="text-slate-400 md:text-[1.1em] md:leading-[1.5]">
                 {project.description}
               </p>
+              <div className="flex flex-wrap gap-[0.5em]">
+                {project.tech.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-md border border-teal-500/25 bg-teal-500/10 px-[0.9em] py-[0.25em] font-mono text-[0.8em] text-teal-300"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
 
             {/* Group 2: details */}
@@ -176,16 +207,6 @@ function ProjectCard({ project, index }) {
 
             {/* Group 3: tech + links */}
             <div className="flex flex-col gap-[1.2em]">
-              <div className="flex flex-wrap gap-[0.5em]">
-                {project.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-md border border-teal-500/25 bg-teal-500/10 px-[0.9em] py-[0.25em] font-mono text-[0.8em] text-teal-300"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
 
               {(project.live || project.source) && (
                 <div className="flex gap-[0.9em] text-[0.95em]">
@@ -221,7 +242,9 @@ function ProjectCard({ project, index }) {
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="h-full w-full object-cover object-top"
+                  className={`h-full w-full ${project.fit === "contain" ? "object-contain" : "object-cover"
+                    }`}
+                  style={{ objectPosition: project.position || "top" }}
                   loading="lazy"
                 />
               ) : (

@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 
 const STATS = [
-  { value: "2+", label: "Years of experience" },
+  { value: "3", label: "Years of experience" },
   { value: "3", label: "Domains: AI, LMS, Robotics" },
   { value: "Sr.", label: "Full-Stack Developer since Dec 2025" },
 ];
@@ -19,7 +19,7 @@ const RESPONSE = [
   [1, "role", '"Senior Full-Stack Developer"', "str"],
   [1, "company", '"MiBOT Ventures India Pvt Ltd"', "str"],
   [1, "location", '"Chennai, India"', "str"],
-  [1, "experience", '"2+ years"', "str"],
+  [1, "experience", '"3 years"', "str"],
   [1, "builds", '["REST APIs", "AI data exchange", "LMS", "Robot control UIs"]', "str"],
   [1, "optimizes", '["SQL queries", "indexing", "Redis caching"]', "str"],
   [1, "secures", '["JWT auth", "encrypted image transfer"]', "str"],

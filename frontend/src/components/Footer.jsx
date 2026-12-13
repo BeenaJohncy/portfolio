@@ -1,6 +1,6 @@
 // src/components/Footer.jsx
 import { Mail, Linkedin, Github, ArrowUp, Download, MessageCircle } from "lucide-react";
-import mascot from "../assets/mascot.png";
+import mascot from "../assets/mascot.webp";
 
 const EMAIL = "beenajohncy2002@gmail.com";
 const LINKEDIN_URL = "https://www.linkedin.com/in/beena-johncy-490182293"; 
