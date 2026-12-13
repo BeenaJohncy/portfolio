@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ExternalLink, Github, Sparkles } from "lucide-react";
 
-import portfolioChatbot from "../assets/projects/portfolio-chatbot.webp";
+import portfolioChatbot from "../assets/Projects/portfolio-chatbot.webp";
 
 const featured = [
   {
