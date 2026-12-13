@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Briefcase, Calendar, MapPin, SparklesIcon } from "lucide-react";
+import { Briefcase, Calendar, MapPin, TrendingUp } from "lucide-react";
 
 const experiences = [
   {
@@ -7,12 +7,14 @@ const experiences = [
     company: "MiBOT Ventures India Pvt Ltd",
     location: "Chennai, Tamil Nadu",
     duration: "Dec 2025 - Present",
+    tag: "Promoted",
+    note: "Promoted from Full-Stack Developer",
     points: [
-      "Own the backend of AI, LMS and robot-controller products: REST APIs in Flask, FastAPI and Node.js, database design, authentication and caching.",
-      "Tune SQL queries, add indexes and use Redis caching to keep APIs responsive as data grows.",
-      "Build the backend services that carry AI detection data and images between processing systems and client applications.",
-      "Work on the React side of dashboards as well, so API and UI are designed together.",
-      "Mentor full-stack interns: walk them through our projects and assign small tasks from the codebase.",
+      "Own the backend of several AI data platforms, the LMS and robot-controller products, from API design to deployment, using Flask, FastAPI and Node.js.",
+      "Handle AI detection data and images that arrive every second, using Redis caching and queue-based processing so the platforms stay responsive.",
+      "Optimize slow SQL queries and add database indexes as data volume grows.",
+      "Containerize services with Docker for deployment.",
+      "Mentor 3 full-stack interns: walk them through the codebase and assign and review their tasks.",
     ],
   },
   {
@@ -20,11 +22,13 @@ const experiences = [
     company: "MiBOT Ventures India Pvt Ltd",
     location: "Chennai, Tamil Nadu",
     duration: "Apr 2025 - Nov 2025",
+    tag: "Joined",
+    note: "Joined as Full-Stack Developer",
     points: [
-      "Joined as a Full-Stack Developer and built REST APIs for AI platforms, a Learning Management System and Robot Controller applications using Python Flask and Node.js.",
-      "Designed and built the full LMS backend, including the APIs and the database architecture.",
-      "Implemented secure data exchange between AI systems and client applications.",
-      "Integrated APIs into web applications and dashboards built with React.",
+      "Designed and built the LMS backend: APIs and database design for 5 user roles (Admin, College, Trainer, Student, Franchise) across 4 modules.",
+      "Developed REST APIs for AI platforms and Robot Controller applications using Flask and Node.js.",
+      "Built secure data exchange between AI processing systems and client applications.",
+      "Integrated the APIs into React dashboards and web applications.",
     ],
   },
   {
@@ -32,10 +36,12 @@ const experiences = [
     company: "Phantom Digital Effects Ltd",
     location: "Chennai, Tamil Nadu",
     duration: "Jun 2024 - Mar 2025",
+    tag: "Promoted",
+    note: "Promoted from Python Developer Intern",
     points: [
-      "Promoted from intern to trainee after the first months on the team.",
-      "Added features to Python-based production tools and fixed issues in them.",
-      "Debugged production problems, tested fixes and improved application reliability.",
+      "Added new features to Python-based production tools.",
+      "Debugged and fixed production issues, and tested fixes before release.",
+      "Improved the reliability of the tools the team used every day.",
     ],
   },
   {
@@ -43,9 +49,11 @@ const experiences = [
     company: "Phantom Digital Effects Ltd",
     location: "Chennai, Tamil Nadu",
     duration: "Jan 2024 - May 2024",
+    tag: "Joined",
+    note: "Joined as Python Developer Intern",
     points: [
-      "Started on the team working with Python-based production tools.",
-      "Picked up debugging and testing in a live production environment.",
+      "Supported the team on Python-based production tools.",
+      "Learned debugging and testing in a live production environment.",
     ],
   },
   {
@@ -53,6 +61,8 @@ const experiences = [
     company: "CRUD Operations Pvt Ltd",
     location: "Chennai, Tamil Nadu",
     duration: "Jun 2023 - Dec 2023",
+    tag: "Started",
+    note: "First role",
     points: [
       "Learning-focused internship covering web development fundamentals and how a software team works.",
     ],
@@ -151,10 +161,9 @@ const Experience = ({ onAsk }) => {
                     }}
                     className={`absolute left-0 top-8 w-10 h-10 rounded-full border-4 bg-[#020817] z-10 flex items-center justify-center
                       transition-[border-color,box-shadow] duration-500 motion-reduce:transition-none
-                      ${
-                        ringOn
-                          ? "border-teal-400 shadow-[0_0_18px_rgba(45,212,191,0.55)]"
-                          : "border-gray-700"
+                      ${ringOn
+                        ? "border-teal-400 shadow-[0_0_18px_rgba(45,212,191,0.55)]"
+                        : "border-gray-700"
                       }`}
                   >
                     <span
@@ -165,21 +174,26 @@ const Experience = ({ onAsk }) => {
 
                   {/* card */}
                   <div className="rounded-3xl bg-[#0B1220] border border-teal-900/30 p-8 md:p-10">
-                    <div className="flex flex-wrap justify-between gap-5">
-                      <div className="min-w-0">
-                        <h3 className="text-3xl md:text-4xl font-bold text-white leading-tight">
-                          {exp.role}
-                        </h3>
-                        <p className="text-teal-400 text-xl mt-2">{exp.company}</p>
-                        <div className="flex items-center gap-2 mt-3 text-gray-400">
-                          <MapPin size={16} />
-                          {exp.location}
-                        </div>
+                    <div>
+                      <h3 className="text-3xl md:text-4xl font-bold text-white leading-tight">
+                        {exp.role}
+                      </h3>
+                      <p className="text-teal-400 text-xl mt-2">{exp.company}</p>
+
+                      <div className="flex items-center gap-2 mt-3 text-gray-400">
+                        <MapPin size={16} />
+                        {exp.location}
                       </div>
 
-                      <div className="flex flex-col items-start sm:items-end gap-3 h-fit">
-                        <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gray-800 text-gray-400 font-mono text-xs uppercase tracking-wider">
-                          <Briefcase size={14} /> Experience
+                      <div className="flex flex-wrap items-center gap-3 mt-5">
+                        <span
+                          className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border font-mono text-xs uppercase tracking-wider
+                            ${exp.tag === "Promoted"
+                              ? "border-teal-500/40 bg-teal-950/40 text-teal-300"
+                              : "border-gray-800 text-gray-400"}`}
+                        >
+                          {exp.tag === "Promoted" ? <TrendingUp size={14} /> : <Briefcase size={14} />}
+                          {exp.note}
                         </span>
                         <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gray-800 text-gray-400 font-mono text-xs">
                           <Calendar size={14} /> {exp.duration}
