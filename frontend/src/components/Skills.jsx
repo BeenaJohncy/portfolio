@@ -80,11 +80,11 @@ function SkillCard({ group, onAsk }) {
       className="rounded-[2rem] border border-white/10 bg-[#0a1424] p-6 sm:p-10"
     >
       <header className="flex items-center gap-4">
-        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-white/10 bg-white/[0.03] text-teal-300">
+        <span className="grid h-12 w-12 shrink-0 sm:h-14 sm:w-14 place-items-center rounded-2xl border border-white/10 bg-white/[0.03] text-teal-300">
           <Icon size={24} aria-hidden="true" />
         </span>
         <div>
-          <h3 id={headingId} className="text-2xl font-bold text-white sm:text-3xl">
+          <h3 id={headingId} className="text-xl font-bold text-white min-[400px]:text-2xl sm:text-3xl">
             {group.title}
           </h3>
           <p className="mt-1 font-mono text-xs text-slate-400">
@@ -122,39 +122,39 @@ export default function Skills({ onAsk }) {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="relative scroll-mt-28 px-5 py-24 sm:px-8 lg:px-12"
+      className="relative scroll-mt-28 px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
-      <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
         {/* Intro: sticky on desktop only, so mobile scrolls normally */}
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <div className="rounded-[2rem] border border-white/10 bg-[#0a1424] p-8 sm:p-10">
+          <div className="rounded-[2rem] border border-white/10 bg-[#0a1424] p-6 sm:p-10">
             <span className="inline-block rounded-full border border-teal-400/30 bg-teal-400/5 px-3 py-1 font-mono text-xs text-teal-300">
               Skills
             </span>
 
             <h2
               id="skills-heading"
-              className="mt-8 text-5xl font-extrabold leading-[1.05] text-white sm:text-6xl"
+              className="mt-6 text-4xl font-extrabold leading-[1.05] text-white min-[400px]:text-5xl sm:mt-8 sm:text-6xl"
             >
               Technical
               <br />
               <span className="text-teal-400">Stack</span>
             </h2>
 
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-slate-400">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-slate-400 sm:text-lg">
               Python and Node.js on the backend, MySQL and Redis underneath,
               React on top. Everything here is something I have used in
               production work or projects.
             </p>
 
-            <p className="mt-10 text-2xl font-semibold text-teal-400">
+            <p className="mt-8 text-xl font-semibold text-teal-400 sm:mt-10 sm:text-2xl">
               Backend first, full stack throughout.
             </p>
           </div>
         </div>
 
         {/* Category cards */}
-        <div className="flex flex-col gap-8">
+        <div className="flex min-w-0 flex-col gap-6 sm:gap-8">
           {SKILL_GROUPS.map((group) => (
             <SkillCard key={group.id} group={group} onAsk={onAsk} />
           ))}

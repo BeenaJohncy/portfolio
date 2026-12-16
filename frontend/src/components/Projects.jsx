@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ExternalLink, Github, Sparkles } from "lucide-react";
 
 import portfolioChatbot from "../assets/Projects/portfolio-chatbot.webp";
@@ -96,21 +96,40 @@ const compact = [
   },
 ];
 
+/*
+ * The stacking (sticky) effect only works when a card fits inside the viewport,
+ * which is the case from the `lg` breakpoint up. On phones and tablets the cards
+ * are taller than the screen, so they simply stack in normal flow and every part
+ * of each card stays reachable.
+ */
+const STACK_QUERY = "(min-width: 1024px)";
+const subscribeStack = (cb) => {
+  const mq = window.matchMedia(STACK_QUERY);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+const getStack = () => window.matchMedia(STACK_QUERY).matches;
+const getStackServer = () => false;
+
 function ProjectCard({ project, index }) {
   const wrapRef = useRef(null);
   const [progress, setProgress] = useState(0);
+  const stacked = useSyncExternalStore(subscribeStack, getStack, getStackServer);
 
-  const STICKY_TOP = 96 + index * 12;
+  // rem-based so the offset stays below the navbar when the root font size scales up
+  const STICKY_TOP = `${(96 + index * 12) / 16}rem`;
 
   useEffect(() => {
+    if (!stacked) return;
     const onScroll = () => {
       const el = wrapRef.current;
       if (!el) return;
       const next = el.nextElementSibling;
       if (!next) return setProgress(0);
+      const top = parseFloat(getComputedStyle(el).top) || 0;
       const nextTop = next.getBoundingClientRect().top;
       const range = window.innerHeight * 0.8;
-      const p = 1 - Math.min(Math.max((nextTop - STICKY_TOP) / range, 0), 1);
+      const p = 1 - Math.min(Math.max((nextTop - top) / range, 0), 1);
       setProgress(p);
     };
     onScroll();
@@ -120,28 +139,30 @@ function ProjectCard({ project, index }) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [STICKY_TOP]);
+  }, [stacked]);
 
   return (
     <div
       ref={wrapRef}
-      className="sticky mb-[14vh]"
+      className="static mb-6 sm:mb-8 lg:sticky lg:mb-[14vh]"
       style={{ top: STICKY_TOP, zIndex: index + 1 }}
     >
       <article
         style={{
-          "--top": `${STICKY_TOP}px`,
-          transform: `scale(${1 - progress * 0.05})`,
-          filter: `brightness(${1 - progress * 0.35})`,
+          "--top": STICKY_TOP,
+          ...(stacked && {
+            transform: `scale(${1 - progress * 0.05})`,
+            filter: `brightness(${1 - progress * 0.35})`,
+          }),
         }}
         className="origin-top overflow-hidden rounded-3xl border border-teal-500/20
              bg-[#07161d] shadow-[0_0_60px_-20px_rgba(45,212,191,0.35)]
-             will-change-transform
-             md:min-h-[min(540px,calc(100svh-var(--top)-24px))]"
+             lg:will-change-transform
+             lg:min-h-[min(540px,calc(100svh-var(--top)-24px))]"
       >
-        <div className="grid md:max-h-[calc(100svh-var(--top)-24px)] md:grid-cols-2">
+        <div className="grid grid-cols-1 lg:max-h-[calc(100svh-var(--top)-24px)] lg:grid-cols-2">
           {/* Left: details — every size is in em, so it all scales with one font-size */}
-          <div className="project-body flex min-h-0 flex-col gap-6 p-5 md:gap-[1.7em] md:overflow-y-auto md:p-[2.2em]">
+          <div className="project-body flex min-h-0 flex-col gap-6 p-5 sm:p-7 lg:gap-[1.7em] lg:overflow-y-auto lg:p-[2.2em]">
             {/* Group 1: intro */}
             <div className="flex flex-col gap-[0.7em]">
               <div className="flex flex-wrap items-center gap-3">
@@ -156,11 +177,11 @@ function ProjectCard({ project, index }) {
                 )}
               </div>
 
-              <h3 className="text-2xl font-bold leading-[1.1] text-white md:text-[2.7em]">
+              <h3 className="text-2xl font-bold leading-[1.1] text-white sm:text-3xl lg:text-[2.7em]">
                 {project.title}
               </h3>
 
-              <p className="text-slate-400 md:text-[1.1em] md:leading-[1.5]">
+              <p className="text-slate-400 lg:text-[1.1em] lg:leading-[1.5]">
                 {project.description}
               </p>
               <div className="flex flex-wrap gap-[0.5em]">
@@ -177,7 +198,7 @@ function ProjectCard({ project, index }) {
 
             {/* Group 2: details */}
             <div className="flex flex-col gap-[1.2em]">
-              <dl className="space-y-[0.6em] border-l border-teal-500/20 pl-[1.1em] md:text-[0.98em]">
+              <dl className="space-y-[0.6em] border-l border-teal-500/20 pl-[1.1em] lg:text-[0.98em]">
                 <div className="grid grid-cols-[5.2em_1fr] gap-[0.8em]">
                   <dt className="font-mono text-[0.75em] tracking-widest text-slate-500">ROLE</dt>
                   <dd className="text-slate-200">{project.role}</dd>
@@ -193,7 +214,7 @@ function ProjectCard({ project, index }) {
                   <p className="mb-[0.6em] font-mono text-[0.75em] tracking-widest text-slate-500">
                     WHAT I BUILT
                   </p>
-                  <ul className="space-y-[0.55em] text-slate-300 md:text-[0.98em]">
+                  <ul className="space-y-[0.55em] text-slate-300 lg:text-[0.98em]">
                     {project.highlights.map((h) => (
                       <li key={h} className="flex gap-[0.7em]">
                         <span className="mt-[0.6em] h-[0.3em] w-[0.3em] shrink-0 rounded-full bg-teal-400" />
@@ -236,19 +257,19 @@ function ProjectCard({ project, index }) {
           </div>
 
           {/* Right: screenshot */}
-          <div className="min-h-0 border-t border-teal-500/10 bg-[#050f14] p-4 md:border-l md:border-t-0 md:p-5">
-            <div className="h-full min-h-[220px] overflow-hidden rounded-2xl bg-[#0b1f28]">
+          <div className="min-h-0 border-t border-teal-500/10 bg-[#050f14] p-4 lg:border-l lg:border-t-0 lg:p-5">
+            <div className="min-h-[220px] overflow-hidden rounded-2xl bg-[#0b1f28] sm:min-h-[280px] lg:h-full lg:min-h-[220px]">
               {project.image ? (
                 <img
                   src={project.image}
                   alt={project.title}
-                  className={`h-full w-full ${project.fit === "contain" ? "object-contain" : "object-cover"
+                  className={`h-auto w-full lg:h-full ${project.fit === "contain" ? "object-contain" : "object-cover"
                     }`}
                   style={{ objectPosition: project.position || "top" }}
                   loading="lazy"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center font-mono text-xs tracking-widest text-slate-600">
+                <div className="flex h-full min-h-[inherit] items-center justify-center px-4 text-center font-mono text-xs tracking-widest text-slate-600">
                   SCREENSHOT COMING SOON
                 </div>
               )}
@@ -269,7 +290,7 @@ function MoreProjects() {
         </span>
         <span className="h-px flex-1 bg-teal-500/20" />
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {compact.map((p) => (
           <div
             key={p.title}
@@ -297,7 +318,7 @@ function MoreProjects() {
 
 export default function Work() {
   return (
-    <section id="projects" className="relative px-4 py-20 md:px-10">
+    <section id="projects" className="relative px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 flex items-center gap-4">
           <span className="font-mono text-sm tracking-[0.25em] text-teal-300">

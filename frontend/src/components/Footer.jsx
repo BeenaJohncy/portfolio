@@ -25,8 +25,8 @@ const explore = [
 
 export default function Footer({ onAskBleez }) {
     return (
-        <footer className="px-4 pb-6 pt-24 sm:px-6 lg:px-8">
-            <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-[#0a1a22] to-[#07121a] px-6 py-10 sm:px-10 lg:px-12 lg:py-14">
+        <footer className="px-5 pb-28 pt-16 sm:px-8 sm:pt-20 lg:px-12 lg:pt-24">
+            <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-[#0a1a22] to-[#07121a] px-5 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-14">
                 {/* soft teal glow, decorative only */}
                 <div
                     aria-hidden="true"
@@ -99,7 +99,7 @@ export default function Footer({ onAskBleez }) {
                     {/* Right: Explore */}
                     <nav aria-label="Footer" className="text-center lg:justify-self-end lg:text-left">
                         <p className="text-sm text-slate-500">Explore</p>
-                        <ul className="mt-5 grid grid-cols-2 gap-x-12 gap-y-4 text-left sm:gap-x-16">
+                        <ul className="mt-5 grid grid-cols-2 gap-x-8 gap-y-4 text-left sm:gap-x-16">
                             {explore.map(({ label, href, download }) => (
                                 <li key={label}>
                                     <a
@@ -117,7 +117,7 @@ export default function Footer({ onAskBleez }) {
                 </div>
 
                 {/* Bottom bar */}
-                <div className="relative mt-12 flex items-center justify-between border-t border-white/10 pt-6 text-sm text-slate-500">
+                <div className="relative mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-sm text-slate-500 sm:mt-12">
                     <p>© {new Date().getFullYear()} Beena Johncy A</p>
                     <a
                         href="#top"

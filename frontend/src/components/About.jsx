@@ -38,25 +38,25 @@ const STATS = [
 
 const About = ({ onAsk }) => {
   return (
-    <section id="about" className="relative bg-[#020817] text-white py-24">
+    <section id="about" className="relative overflow-x-clip bg-[#020817] text-white py-16 sm:py-20 lg:py-24">
       <div className="pointer-events-none absolute top-40 left-0 w-[500px] h-[500px] rounded-full bg-teal-500/5 blur-[140px]" />
 
-      <div className="relative max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-[420px_1fr] gap-10">
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10 xl:grid-cols-[420px_minmax(0,1fr)]">
           {/* LEFT: sticky profile card */}
           <div className="lg:sticky lg:top-28 self-start">
-            <div className="rounded-3xl border border-teal-900/40 bg-[#0B1220] p-8">
+            <div className="rounded-3xl border border-teal-900/40 bg-[#0B1220] p-6 sm:p-8">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-teal-500/30 bg-teal-950/30 text-teal-400 font-mono text-xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-teal-400" />
                 Profile
               </span>
 
-              <h1 className="mt-10 text-4xl font-bold leading-[1.05]">
+              <h2 className="mt-8 text-4xl font-bold leading-[1.05] sm:mt-10">
                 About
                 {/* <span className="block text-teal-400">Beena</span> */}
-              </h1>
+              </h2>
 
-              <p className="mt-6 text-lg text-gray-400 leading-relaxed">
+              <p className="mt-6 text-base sm:text-lg text-gray-400 leading-relaxed">
                 I build web applications that stay fast and dependable after
                 launch: clean APIs, tuned databases and interfaces people
                 enjoy using.
@@ -87,7 +87,7 @@ const About = ({ onAsk }) => {
                 </div>
               </dl>
 
-              <div className="mt-8 pt-6 border-t border-gray-800 flex items-center justify-between">
+              <div className="mt-8 pt-6 border-t border-gray-800 flex flex-wrap items-center justify-between gap-4">
                 <span className="flex items-center gap-2 text-sm text-gray-400">
                   <span className="w-2 h-2 rounded-full bg-teal-400" />
                   Open to new roles
@@ -100,13 +100,13 @@ const About = ({ onAsk }) => {
           </div>
 
           {/* RIGHT */}
-          <div className="space-y-8">
+          <div className="min-w-0 space-y-6 sm:space-y-8">
             {/* Intro with logo */}
             <div className="flex items-start gap-6">
               <div className="hidden sm:flex w-14 h-14 shrink-0 rounded-2xl bg-teal-500/10 border border-teal-900/60 items-center justify-center">
                 <img src={logo} alt="" className="w-10 h-10 object-contain" />
               </div>
-              <p className="text-gray-300 text-lg leading-7" >
+              <p className="text-gray-300 text-base sm:text-lg leading-7" >
                 I work mostly on the backend: REST APIs in Flask, FastAPI and Node.js,
                 database design, indexing and Redis caching. I started at
                 Phantom Digital Effects fixing Python production tools, and
@@ -116,8 +116,8 @@ const About = ({ onAsk }) => {
             </div>
 
             {/* Career highlight */}
-            <div className="rounded-3xl border border-teal-900/40 bg-[#0B1220] p-8 md:p-7">
-              <div className="flex items-start gap-4">
+            <div className="rounded-3xl border border-teal-900/40 bg-[#0B1220] p-6 sm:p-8">
+              <div className="flex flex-col items-start gap-4 sm:flex-row">
                 <div className="w-14 h-14 shrink-0 rounded-2xl border border-teal-500/30 bg-teal-500/10 flex items-center justify-center">
                   <TrendingUpIcon className="text-teal-400" size={26} />
                 </div>
@@ -125,10 +125,10 @@ const About = ({ onAsk }) => {
                   <p className="font-mono text-xs uppercase tracking-[4px] text-teal-400">
                     Growth
                   </p>
-                  <h3 className="text-3xl md:text-3xl font-bold mt-2">
+                  <h3 className="text-2xl sm:text-3xl font-bold mt-2">
                     Senior Full-Stack Developer at MiBOT
                   </h3>
-                  <p className="text-gray-400 mt-4 text-lg leading-8">
+                  <p className="text-gray-400 mt-4 text-base sm:text-lg leading-7 sm:leading-8">
                     Joined MiBOT Ventures as a Full-Stack Developer in April
                     2025 and became Senior Full-Stack Developer in December
                     2025. I also mentor the full-stack interns, introducing
@@ -140,11 +140,11 @@ const About = ({ onAsk }) => {
             </div>
 
             {/* Stat cards */}
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {STATS.map((s) => (
                 <div
                   key={s.label}
-                  className="rounded-3xl bg-[#0B1220] border border-teal-900/30 p-8 flex flex-col"
+                  className="rounded-3xl bg-[#0B1220] border border-teal-900/30 p-6 sm:p-8 flex flex-col"
                 >
                   <div className="flex items-baseline gap-3">
                     <span className="text-4xl font-bold">{s.value}</span>
@@ -152,7 +152,7 @@ const About = ({ onAsk }) => {
                       {s.label}
                     </span>
                   </div>
-                  <p className="text-gray-400 leading-8 mt-4 grow">{s.text}</p>
+                  <p className="text-gray-400 leading-7 sm:leading-8 mt-4 grow">{s.text}</p>
                 </div>
               ))}
             </div>

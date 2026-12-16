@@ -92,7 +92,7 @@ export default function ChatWidget({ open, setOpen, question }) {
     }
 
     return (
-        <div className="fixed bottom-1 right-2 z-50 sm:right-5">
+        <div className="pointer-events-none fixed bottom-1 right-3 z-50 sm:right-5">
 
             {/* Chat window */}
             {open && (
@@ -103,8 +103,10 @@ export default function ChatWidget({ open, setOpen, question }) {
                         e.key === "Escape" && setOpen(false)
                     }
                     className="
+                        pointer-events-auto
                         mb-3 flex h-[28rem]
                         max-h-[calc(100dvh-7rem)]
+                        [@media(max-height:480px)]:max-h-[calc(100dvh-5.5rem)]
                         w-[calc(100vw-1.5rem)] max-w-sm
                         flex-col overflow-hidden rounded-2xl
                         border border-teal-500/20
@@ -140,7 +142,7 @@ export default function ChatWidget({ open, setOpen, question }) {
                             onClick={() => setOpen(false)}
                             aria-label="Close chat"
                             className="
-                                rounded-lg px-2 py-1
+                                -my-1 grid h-9 w-9 place-items-center rounded-lg
                                 text-slate-400 transition
                                 hover:bg-white/5 hover:text-white
                             "
@@ -203,8 +205,8 @@ export default function ChatWidget({ open, setOpen, question }) {
                                 key={i}
                                 className={
                                     m.role === "user"
-                                        ? "ml-8 rounded-2xl rounded-br-sm bg-teal-400 px-3 py-2.5 text-slate-950"
-                                        : "mr-8 whitespace-pre-wrap rounded-2xl rounded-bl-sm border border-teal-500/10 bg-[#1A3042] px-3 py-2.5 text-slate-200"
+                                        ? "ml-8 break-words rounded-2xl rounded-br-sm bg-teal-400 px-3 py-2.5 text-slate-950"
+                                        : "mr-8 whitespace-pre-wrap break-words rounded-2xl rounded-bl-sm border border-teal-500/10 bg-[#1A3042] px-3 py-2.5 text-slate-200"
                                 }
                             >
                                 {m.content}
@@ -251,7 +253,7 @@ export default function ChatWidget({ open, setOpen, question }) {
                                 min-w-0 flex-1 rounded-xl
                                 border border-teal-500/15
                                 bg-[#101D2A] px-3 py-2
-                                text-sm text-white
+                                text-base text-white sm:text-sm
                                 placeholder:text-slate-500
                                 focus:border-teal-400/50
                                 focus:outline-none
@@ -279,7 +281,7 @@ export default function ChatWidget({ open, setOpen, question }) {
 
                 {!open && !hasOpened && (
                     <div className="
-                        relative max-w-[10rem]
+                        relative hidden max-w-[10rem] sm:block
                         rounded-xl border border-teal-400/20
                         bg-[#172A3A] px-3 py-2
                         text-xs leading-relaxed text-slate-200
@@ -308,7 +310,7 @@ export default function ChatWidget({ open, setOpen, question }) {
                         open ? "Close chat with Bleez" : "Chat with Bleez"
                     }
                     className="
-                        relative z-10 shrink-0 cursor-pointer
+                        pointer-events-auto relative z-10 shrink-0 cursor-pointer
                         rounded-full focus:outline-none
                         focus-visible:ring-2
                         focus-visible:ring-teal-400
@@ -318,9 +320,11 @@ export default function ChatWidget({ open, setOpen, question }) {
                         src={mascot}
                         alt=""
                         className="
-                            h-20 w-20 object-contain
+                            h-16 w-16 object-contain
                             drop-shadow-lg transition-transform
                             hover:scale-105 sm:h-24 sm:w-24
+                            [@media(max-height:480px)]:h-14
+                            [@media(max-height:480px)]:w-14
                         "
                     />
                 </button>

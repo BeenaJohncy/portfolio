@@ -54,12 +54,58 @@ html {
   }
 }
 
+/* Project cards: every inner size is in em, so one font-size scales the card.
+   Below lg the cards stack in normal flow; from lg up they are sticky and must
+   fit the viewport, so size by height but never wider than the columns allow. */
 .project-body {
   font-size: 14px; /* mobile */
 }
 
+@media (min-width: 640px) {
+  .project-body {
+    font-size: 15px;
+  }
+}
+
 @media (min-width: 768px) {
   .project-body {
-    font-size: clamp(13px, 2.2vh, 21px);
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-body {
+    font-size: clamp(13px, min(2.2vh, 1.4vw), 21px);
+  }
+}
+
+/* Very large monitors: the design is rem-based, so scaling the root size scales
+   the whole layout proportionally instead of leaving a small column in a big screen.
+   (Media queries use px, so Tailwind breakpoints are unaffected.) */
+@media (min-width: 1920px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 2560px) {
+  html {
+    font-size: 125%;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Safety net against sideways scrolling from decorative elements.
+   `clip` (unlike `hidden`) does not create a scroll container, so sticky keeps working. */
+body {
+  overflow-x: hidden;
+}
+@supports (overflow: clip) {
+  body {
+    overflow-x: clip;
   }
 }

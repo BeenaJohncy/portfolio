@@ -55,9 +55,9 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-28 px-4 py-24 sm:px-6">
+    <section id="contact" className="scroll-mt-28 px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
       <div className="mx-auto max-w-6xl">
-        <header className="mb-12 text-center">
+        <header className="mb-8 text-center sm:mb-12">
           <h2 className="text-4xl font-bold text-white sm:text-5xl">
             Get in <span className="text-teal-400">Touch</span>
           </h2>
@@ -67,9 +67,9 @@ export default function Contact() {
           </p>
         </header>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* LEFT: direct contact */}
-          <div className="flex flex-col rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-10">
+          <div className="flex min-w-0 flex-col rounded-3xl border border-white/10 bg-white/[0.02] p-5 sm:p-10">
             <h3 className="text-2xl font-bold text-white sm:text-3xl">Let's Build Something</h3>
             <p className="mt-3 text-slate-400">
               If you're hiring or have a project in mind, tell me about the team and the problem you're
@@ -78,19 +78,19 @@ export default function Contact() {
 
             <ul className="mt-8 space-y-3">
               {LINKS.map(({ label: l, value, href, Icon }) => (
-                <li key={l}>
+                <li key={l} className="min-w-0">
                   <a
                     href={href}
                     target={l === "Email" ? undefined : "_blank"}
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-colors hover:border-teal-400/40 hover:bg-teal-400/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-400"
+                    className="group flex min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-3 transition-colors sm:gap-4 sm:p-4 hover:border-teal-400/40 hover:bg-teal-400/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-400"
                   >
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal-400/10 text-teal-300">
                       <Icon size={20} aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-mono text-[11px] uppercase tracking-widest text-slate-500">{l}</span>
-                      <span className="block truncate font-medium text-slate-100">{value}</span>
+                      <span className="block text-sm font-medium text-slate-100 [overflow-wrap:anywhere] sm:truncate sm:text-base sm:[overflow-wrap:normal]">{value}</span>
                     </span>
                     <ArrowUpRight size={18} aria-hidden="true" className="text-teal-300 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
@@ -113,7 +113,7 @@ export default function Contact() {
           </div>
 
           {/* RIGHT: form */}
-          <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-10">
+          <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.02] p-5 sm:p-10">
             <h3 className="text-2xl font-bold text-white sm:text-3xl">Send a Message</h3>
             <p className="mt-3 text-slate-400">
               Share the role, the team, or the problem. It lands directly in my inbox.
